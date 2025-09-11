@@ -45,11 +45,11 @@ ui <- fluidPage(
         
         # Input for biome - need to change to multiple select
         selectInput("Biome",'Biome', 
-                    choices = c("All Biomes", sort(unique(INvenTree_data$BIOME_NAME)))),
+                    choices = c("All Biomes", sort(unique(INvenTree_data_fin$BIOME_NAME)))),
         
         # Input for survey type - need to change to multiple select
         selectInput("Survey",'Survey type', 
-                    choices = c("All plots", sort(unique(INvenTree_data$survey))))
+                    choices = c("All plots", sort(unique(INvenTree_data_fin$survey))))
       ),
       
       # Generated Plot, table and download button
@@ -76,7 +76,7 @@ server <- function(input, output) {
       filter(area_keep ==1) %>%
       filter(tot_area >= input$PlotSize[1] & tot_area <= input$PlotSize[2]) # filtering to data within selected area bound
     inventree_dat_fil <- inventree_dat_fil %>% 
-      filter(Pub_Year >= input$Year[1] & tot_area <= input$Year[2])  # data filtering to data within selected year bound
+      filter(Pub_Year >= input$Year[1] & Pub_Year <= input$Year[2])  # data filtering to data within selected year bound
     # Filtering biome selection
     if(input$Biome != "All Biomes"){
       inventree_dat_fil <- inventree_dat_fil %>% 
@@ -89,7 +89,7 @@ server <- function(input, output) {
     }
   
     # Making the plot
-    India_plot <- ggplot(india_shp[2])+
+    India_plot <- ggplot(India_shp[2])+
       geom_sf(fill = "white")+
       theme_bw()+
       geom_point(data = inventree_dat_fil, 
@@ -109,8 +109,8 @@ server <- function(input, output) {
   
   # Same code as above for the summary table - need to see if both can be done together without repeating code
   output$SummaryTable <- DT::renderDT({
-    inventree_dat_fil <- INvenTree_data_fin %>% filter(tot_area >= input$PlotSize)
-    inventree_dat_fil <- INvenTree_data_fin %>% filter(Pub_Year >= input$Year)
+    inventree_dat_fil <- INvenTree_data_fin %>% filter(tot_area >= input$PlotSize[1] & tot_area <= input$PlotSize[2]) # adding an upper limit
+    inventree_dat_fil <- INvenTree_data_fin %>% filter(Pub_Year >= input$Year[1] & Pub_Year <= input$Year[2]) # adding an upper limit
     if(input$Biome != "All Biomes"){
       inventree_dat_fil <- inventree_dat_fil %>% filter(biome_keep ==1) %>% filter(BIOME_NAME == input$Biome)
     }
@@ -138,7 +138,7 @@ server <- function(input, output) {
       inventree_dat_fil <- INvenTree_data_fin %>% 
         filter(area_keep ==1) %>% 
         filter(tot_area >= input$PlotSize[1] & tot_area <= input$PlotSize[2])
-      inventree_dat_fil <- inventree_dat_fil %>% filter(Pub_Year >= input$Year[1] & tot_area <= input$Year[2])
+      inventree_dat_fil <- inventree_dat_fil %>% filter(Pub_Year >= input$Year[1] & Pub_Year <= input$Year[2])
       if(input$Biome != "All Biomes"){
         inventree_dat_fil <- inventree_dat_fil %>% 
           filter(biome_keep ==1) %>% 
