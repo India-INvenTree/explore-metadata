@@ -1,0 +1,129 @@
+---
+title: "inventree_explore_papers"
+format: dashboard
+server: shiny
+---
+
+```{r}
+#| context: setup
+library(ggplot2)
+library(shiny)
+library(shinyWidgets)
+library(tidyverse)
+library(leaflet)
+library(sp)
+library(sf)
+#library(curl)
+#library(data.table)
+#library(readr)
+#library(RCurl)
+library(plotly)
+INvenTree_data_fin <- read.csv("https://raw.github.com/India-INvenTree/metadataset/master/INvenTree_data.csv")
+India_shp <- read_sf("in.shp")
+
+# function to print plotly- some bug with R 4.4.0 and Windows 11
+print.htmlwidget <- function(widget){
+  temp_file <- paste(tempfile('widget'), 'html', sep = '.')
+  htmlwidgets::saveWidget(widget, temp_file, selfcontained = FALSE)
+  shell(sprintf("start chrome -app=file://%s", temp_file))
+}
+
+```
+
+
+# {.sidebar}
+```{r}
+# Input for study area
+numericRangeInput("PlotSize",
+                  "Total study area (ha)",
+                  min = 0.0005,
+                  max = 850,
+                 value = c(0.0005, 850), step = 0.0005)
+tags$p("min = 0.0005 ha, max = 850 ha")
+
+```
+
+```{r}
+# Input for publication year
+numericRangeInput("Year",
+                  "Publication year",
+                   min = 1991,
+                   max = 2023,
+                   value = c(1991, 2023))
+tags$p("min = 1991, max = 2023")
+```
+
+```{r}
+# Input for biome - need to change to multiple select
+selectInput("Biome",'Biome', 
+                  choices = c("All Biomes", sort(unique(INvenTree_data_fin$BIOME_NAME))))
+```
+
+
+```{r}
+# Input for survey type - need to change to multiple select
+selectInput("Survey",'Survey type', 
+            choices = c("All plots", sort(unique(INvenTree_data_fin$survey))))
+```
+
+
+# Plot
+```{r}
+plotOutput('plot')
+```
+
+
+# Data
+```{r}
+tableOutput('data')
+```
+
+
+
+```{r}
+#| context: server
+
+inventree_dat_fil <- reactive({
+  df_filtered <-INvenTree_data_fin%>%filter(area_keep ==1)%>%
+  filter(tot_area >= input$PlotSize[1] & tot_area <= input$PlotSize[2])%>% # filtering to data within selected area bound
+  filter(Pub_Year >= input$Year[1] & Pub_Year <= input$Year[2])#%>%  # data filtering to data within selected year bound
+    
+  if(input$Biome!="All Biomes"){
+      df_filtered<-df_filtered%>%filter(biome_keep==1)%>%filter(BIOME_NAME == input$Biome)
+  }
+    
+  if(input$Survey != "All plots"){
+      inventree_dat_fil <- inventree_dat_fil %>% filter(survey == input$Survey)
+  }
+    
+  df_filtered
+  })
+
+
+# plot output
+output$plot<- renderPlotly({
+  India_plot <- ggplot()+
+      geom_sf(data= India_shp[2], fill = "white")+
+      theme_bw()+
+      geom_point(data = inventree_dat_fil(), 
+                 aes(y = latitude_site_decimal,
+                     x = longitude_site_decimal,
+                     size = tot_area),
+                 colour = "blue",  alpha = 0.2)+
+      labs(y = "", x= "", size = "Total area (ha)") 
+  
+  ggplotly(India_plot) 
+
+
+# example plotly    
+#plotly::plot_ly(x = rnorm(100), y = rnorm(100), mode = "markers", type = "scatter")
+})
+
+output$data<-renderTable({
+  inventree_dat_fil()%>%
+  #filter(tot_area >= input$PlotSize) %>% 
+  select(Article.Title, Authors, Pub_Year, Source.Title, DOI) %>% 
+  rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title)
+})
+```
+
