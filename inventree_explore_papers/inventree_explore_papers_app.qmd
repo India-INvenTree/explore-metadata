@@ -1,16 +1,17 @@
 ---
-title: "inventree_explore_papers"
+title: "INvenTree papers explorer"
 format: dashboard
 server: shiny
 ---
 
 ```{r}
 #| context: setup
+#| include: false
 library(ggplot2)
 library(shiny)
 library(shinyWidgets)
 library(tidyverse)
-library(leaflet)
+#library(leaflet)
 library(sp)
 library(sf)
 #library(curl)
@@ -18,15 +19,14 @@ library(sf)
 #library(readr)
 #library(RCurl)
 library(plotly)
-INvenTree_data_fin <- read.csv("https://raw.github.com/India-INvenTree/metadataset/master/INvenTree_data.csv")
-India_shp <- read_sf("in.shp")
+```
 
-# function to print plotly- some bug with R 4.4.0 and Windows 11
-print.htmlwidget <- function(widget){
-  temp_file <- paste(tempfile('widget'), 'html', sep = '.')
-  htmlwidgets::saveWidget(widget, temp_file, selfcontained = FALSE)
-  shell(sprintf("start chrome -app=file://%s", temp_file))
-}
+```{r}
+#| context: data
+#| include: false
+
+INvenTree_data_fin <- read.csv("inventree_data.csv", sep=";")
+India_shp <- read_sf("in.shp")
 
 ```
 
@@ -66,16 +66,27 @@ selectInput("Survey",'Survey type',
             choices = c("All plots", sort(unique(INvenTree_data_fin$survey))))
 ```
 
+```{r}
+# Reset the map selection button
+actionButton("reset_lasso", "Reset map selection")
+```
+
+
+
+```{r}
+# Download action button
+downloadButton("download_selection", "Download selected data")
+```
 
 # Plot
 ```{r}
-plotOutput('plot')
+plotlyOutput('plotindia') # placeholder for the plot
 ```
 
 
 # Data
 ```{r}
-tableOutput('data')
+tableOutput('data') # placeholder for the datatable
 ```
 
 
@@ -100,8 +111,17 @@ inventree_dat_fil <- reactive({
   })
 
 
+# Trigger to reset plot and clear selection
+reset_trigger <- reactiveVal(0)
+
+# When the reset button is clicked, increment the trigger. This acts as a reset counter
+observeEvent(input$reset_lasso, {
+reset_trigger(reset_trigger() + 1)
+   })
+
 # plot output
-output$plot<- renderPlotly({
+output$plotindia<- renderPlotly({
+  reset_trigger() # reset the map  
   India_plot <- ggplot()+
       geom_sf(data= India_shp[2], fill = "white")+
       theme_bw()+
@@ -109,21 +129,74 @@ output$plot<- renderPlotly({
                  aes(y = latitude_site_decimal,
                      x = longitude_site_decimal,
                      size = tot_area),
-                 colour = "blue",  alpha = 0.2)+
-      labs(y = "", x= "", size = "Total area (ha)") 
+                 colour = "darkgreen",  alpha = 0.2)+
+      labs(y = "", x= "", size = "Total area (ha)") # ggplot output
   
-  ggplotly(India_plot) 
-
-
-# example plotly    
-#plotly::plot_ly(x = rnorm(100), y = rnorm(100), mode = "markers", type = "scatter")
+  plot_output<- ggplotly(India_plot, source="map") # plotly output
+  event_register(plot_output, "plotly_selected") # the map "event" is recorded so that selection can be subsetted
 })
+
+outputOptions(output, "plotindia", suspendWhenHidden = FALSE) # needed to output plotly maps
+
+
+# capture lasso
+selected_data<-reactiveVal(NULL)
+   
+observeEvent(event_data("plotly_selected", source = "map"), { # selecting data rows based on plotly selection
+sel <- event_data("plotly_selected", source = "map")
+     
+if (!is.null(sel) && nrow(sel) > 0) {
+   df <- inventree_dat_fil() # if no data are selected then the default is whole dataset
+   selected_data(df[sel$pointNumber + 1, , drop = FALSE]) # if data is selected, identify the rows; +1 is because of differences in R and plotly with row identifiers
+ }
+ })
+             
+observeEvent(input$reset_lasso, {
+   reset_trigger(reset_trigger() + 1)  # re-render the plot
+   selected_data(NULL)                 # clear selection explicitly
+})          
+               
 
 output$data<-renderTable({
-  inventree_dat_fil()%>%
-  #filter(tot_area >= input$PlotSize) %>% 
-  select(Article.Title, Authors, Pub_Year, Source.Title, DOI) %>% 
-  rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title)
+# if selection is made on the map
+  if (!is.null(selected_data())) {
+      selected_data()%>%
+      #filter(tot_area >= input$PlotSize) %>% 
+      select(Article.Title, Authors, Pub_Year, Source.Title, DOI) %>% 
+      rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title)
+   } else {
+# Else show entire filtered dataset (based on inputs)
+      inventree_dat_fil()%>%
+#filter(tot_area >= input$PlotSize) %>% 
+     select(Article.Title, Authors, Pub_Year, Source.Title, DOI) %>% 
+     rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title)
+     }
 })
+
+
+### Download data
+# downloading data
+output$download_selection <- downloadHandler(
+   filename = function() {
+     paste0("INvenTree_selected_data_", Sys.Date(), ".csv")
+   },
+   content = function(file) {
+   data_to_download <- selected_data()
+       
+# If nothing is selected, download the full filtered data
+   if (is.null(data_to_download)) {
+     data_to_download <- inventree_dat_fil()
+   }
+     
+# Optional: Select specific columns like in the table
+data_to_download <- data_to_download %>%
+   select(Article.Title, Authors, Pub_Year, Source.Title, DOI) %>%
+   rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title)
+       
+# Write to file
+write.table(data_to_download, file, sep=";",row.names = FALSE, col.names = TRUE, quote = TRUE, na="")
+})
+   
+
 ```
 
