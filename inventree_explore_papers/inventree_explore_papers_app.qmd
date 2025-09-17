@@ -7,31 +7,26 @@ server: shiny
 ```{r}
 #| context: setup
 #| include: false
-library(ggplot2)
-library(shiny)
-library(shinyWidgets)
-library(tidyverse)
-#library(leaflet)
-library(sp)
-library(sf)
-#library(curl)
-#library(data.table)
-#library(readr)
-#library(RCurl)
-library(plotly)
+library(shiny) # for shiny elements
+library(shinyWidgets) # for input range function
+library(tidyverse) # for data wrangling and plotting
+library(sf) # for handling shapefile
+library(DT) # for datatable output split over multiple pages
+library(plotly) # for interactive plotting
 ```
 
 ```{r}
 #| context: data
 #| include: false
 
-INvenTree_data_fin <- read.csv("inventree_data.csv", sep=";")
-India_shp <- read_sf("in.shp")
+INvenTree_data_fin <- read.csv("inventree_data.csv", sep=";") #read in data
+India_shp <- read_sf("in.shp") #read in shapefile
 
 ```
 
 
 # {.sidebar}
+
 ```{r}
 # Input for study area
 numericRangeInput("PlotSize",
@@ -68,25 +63,35 @@ selectInput("Survey",'Survey type',
 
 ```{r}
 # Reset the map selection button
-actionButton("reset_lasso", "Reset map selection")
-```
+div(
+  style = "margin-bottom: 20px;", # adds space between the buttons
+  actionButton("reset_lasso", "Reset map selection")
+)
 
+```
 
 
 ```{r}
 # Download action button
-downloadButton("download_selection", "Download selected data")
+downloadButton("download_selection", "Download selected data", icon=NULL)
 ```
 
-# Plot
+# About
+**Welcome to the INvenTree papers explorer!**
+
+This interactive dashboard allows you to explore scientific literature using tree inventory data from across India. At the present, papers extend from 1990 to 2023 and will be updated annually to include recent publications based on plot data. 
+
+The papers can be sorted based on the total area, publication year, biome type, survey type (i.e., plot data or species checklists), and/or user-defined region on the map. The results can be viewed both as a map and as a data table under the **Map** and **Metadata** tabs, respectively. Additionally the datatable can also be downloaded as a csv file using the *Download selected data* button. 
+
+# Map
 ```{r}
-plotlyOutput('plotindia') # placeholder for the plot
+plotlyOutput('plotindia') # placeholder on the dashboarad for the plot
 ```
 
 
-# Data
+# Metadata
 ```{r}
-tableOutput('data') # placeholder for the datatable
+dataTableOutput('data') # placeholder on the dashboard for the datatable
 ```
 
 
@@ -100,11 +105,11 @@ inventree_dat_fil <- reactive({
   filter(Pub_Year >= input$Year[1] & Pub_Year <= input$Year[2])#%>%  # data filtering to data within selected year bound
     
   if(input$Biome!="All Biomes"){
-      df_filtered<-df_filtered%>%filter(biome_keep==1)%>%filter(BIOME_NAME == input$Biome)
+      df_filtered<-df_filtered%>%filter(biome_keep==1)%>%filter(BIOME_NAME == input$Biome) # filtering by biomes
   }
     
   if(input$Survey != "All plots"){
-      inventree_dat_fil <- inventree_dat_fil %>% filter(survey == input$Survey)
+      inventree_dat_fil <- inventree_dat_fil %>% filter(survey == input$Survey) # filtering by survey type
   }
     
   df_filtered
@@ -156,20 +161,20 @@ observeEvent(input$reset_lasso, {
    selected_data(NULL)                 # clear selection explicitly
 })          
                
-
-output$data<-renderTable({
+#Metadata output
+output$data<-DT::renderDT({
 # if selection is made on the map
   if (!is.null(selected_data())) {
-      selected_data()%>%
+      DT::datatable(selected_data()%>%
       #filter(tot_area >= input$PlotSize) %>% 
       select(Article.Title, Authors, Pub_Year, Source.Title, DOI) %>% 
-      rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title)
+      rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title))
    } else {
 # Else show entire filtered dataset (based on inputs)
-      inventree_dat_fil()%>%
+      DT::datatable(inventree_dat_fil()%>%
 #filter(tot_area >= input$PlotSize) %>% 
      select(Article.Title, Authors, Pub_Year, Source.Title, DOI) %>% 
-     rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title)
+     rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title))
      }
 })
 
@@ -188,7 +193,7 @@ output$download_selection <- downloadHandler(
      data_to_download <- inventree_dat_fil()
    }
      
-# Optional: Select specific columns like in the table
+# Select specific columns in the table
 data_to_download <- data_to_download %>%
    select(Article.Title, Authors, Pub_Year, Source.Title, DOI) %>%
    rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title)
@@ -196,7 +201,6 @@ data_to_download <- data_to_download %>%
 # Write to file
 write.table(data_to_download, file, sep=";",row.names = FALSE, col.names = TRUE, quote = TRUE, na="")
 })
-   
 
 ```
 
