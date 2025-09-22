@@ -51,14 +51,18 @@ tags$p("min = 1991, max = 2023")
 ```{r}
 # Input for biome - need to change to multiple select
 selectInput("Biome",'Biome', 
-                  choices = c("All Biomes", sort(unique(INvenTree_data_fin$BIOME_NAME))))
+                  choices = c("All Biomes", sort(unique(INvenTree_data_fin$BIOME_NAME))), selected="All Biomes", multiple=T)
+
+
+#checkboxGroupInput("Biome",'Biome', 
+#                 choices = c("All Biomes", sort(unique(INvenTree_data_fin$BIOME_NAME))), selected="All Biomes") #Incase we want to keep a list of checkboxes
 ```
 
 
 ```{r}
 # Input for survey type - need to change to multiple select
-selectInput("Survey",'Survey type', 
-            choices = c("All plots", sort(unique(INvenTree_data_fin$survey))))
+selectInput("Survey",'Survey', 
+            choices = c("All plots", sort(unique(INvenTree_data_fin$survey))), selected="All plots", multiple=F)
 ```
 
 ```{r}
@@ -98,18 +102,19 @@ dataTableOutput('data') # placeholder on the dashboard for the datatable
 
 ```{r}
 #| context: server
-
 inventree_dat_fil <- reactive({
   df_filtered <-INvenTree_data_fin%>%filter(area_keep ==1)%>%
   filter(tot_area >= input$PlotSize[1] & tot_area <= input$PlotSize[2])%>% # filtering to data within selected area bound
   filter(Pub_Year >= input$Year[1] & Pub_Year <= input$Year[2])#%>%  # data filtering to data within selected year bound
-    
-  if(input$Biome!="All Biomes"){
-      df_filtered<-df_filtered%>%filter(biome_keep==1)%>%filter(BIOME_NAME == input$Biome) # filtering by biomes
+ 
+  if("All Biomes" %in% input$Biome){
+    df_filtered
+  } else{
+    df_filtered<-df_filtered%>%filter(biome_keep==1)%>%filter(BIOME_NAME %in% input$Biome) # filtering by biomes
   }
     
   if(input$Survey != "All plots"){
-      inventree_dat_fil <- inventree_dat_fil %>% filter(survey == input$Survey) # filtering by survey type
+      df_filtered<-df_filtered %>% filter(survey %in% input$Survey) # filtering by survey type
   }
     
   df_filtered
