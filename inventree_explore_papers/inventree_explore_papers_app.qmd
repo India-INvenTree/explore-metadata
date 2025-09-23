@@ -80,6 +80,12 @@ div(
 downloadButton("download_selection", "Download selected data", icon=NULL)
 ```
 
+```{r}
+# Comma or semi-colon separators
+radioButtons("separators", "Choose the preferred csv separator",
+             choices=c("Comma"= ",", "Semicolon"=";"), inline=T)
+```
+
 # About
 **Welcome to the INvenTree papers explorer!**
 
@@ -142,7 +148,7 @@ output$plotindia<- renderPlotly({
                  colour = "darkgreen",  alpha = 0.2)+
       labs(y = "", x= "", size = "Total area (ha)") # ggplot output
   
-  plot_output<- ggplotly(India_plot, source="map") # plotly output
+  plot_output<- ggplotly(India_plot, source="map", tooltip = c("y","x")) # plotly output
   event_register(plot_output, "plotly_selected") # the map "event" is recorded so that selection can be subsetted
 })
 
@@ -204,7 +210,7 @@ data_to_download <- data_to_download %>%
    rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title)
        
 # Write to file
-write.table(data_to_download, file, sep=";",row.names = FALSE, col.names = TRUE, quote = TRUE, na="")
+write.table(data_to_download, file, sep=input$separators,row.names = FALSE, col.names = TRUE, quote = TRUE, na="")
 })
 
 ```
