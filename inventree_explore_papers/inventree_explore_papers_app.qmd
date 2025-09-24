@@ -24,6 +24,20 @@ India_shp <- read_sf("in.shp") #read in shapefile
 
 ```
 
+```{=html}
+<style>
+  .shiny-notification {
+    position: fixed;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 9999;
+    font-size: 20px; /* <-- Adjust font size here */
+    padding: 20px;    /* Optional: more padding for larger text */
+  }
+</style>
+```
+
 
 # {.sidebar}
 
@@ -91,7 +105,23 @@ radioButtons("separators", "Choose the preferred csv separator",
 
 This interactive dashboard allows you to explore scientific literature using tree inventory data from across India. At the present, papers extend from 1990 to 2023 and will be updated annually to include recent publications based on plot data. 
 
-The papers can be sorted based on the total area, publication year, biome type, survey type (i.e., plot data or species checklists), and/or user-defined region on the map. The results can be viewed both as a map and as a data table under the **Map** and **Metadata** tabs, respectively. Additionally the datatable can also be downloaded as a csv file using the *Download selected data* button. 
+
+The papers can be sorted based on the total area, publication year, biome type, survey type (i.e., plot data or species checklists), and/or user-defined region on the map using the 'select' or 'lasso' tools on the map. The results can be viewed both as a map and as a data table under the **Map** and **Metadata** tabs, respectively. Additionally the datatable can also be downloaded as a csv file using the **Download selected data** button. You can download the data as either comma delimited or semi-colon delimited file depending on your preferences. Lastly, **Reset map selection** button erases all selections and returns a map with all available INvenTree metadata.
+
+
+Additional details about the dataset:
+
+- **Title**: Title of the article
+- **Authors**: Full list of authors
+- **Year**: Publication year
+- **Journal**: Name of the journal
+- **DOI**: DOI of the article
+- **Total area (map only)**:
+- **Biome type (map only)**: Type of the biome the study region covered based on ECOREGIONS 2017 classification
+- **Survey type (map only)**: Whether the data are from plots/transects or species checklists
+
+
+If you want to recommend other studies to be included in this data or if you want to report an issue, please write to us at <indiainventree@gmail.com>.
 
 # Map
 ```{r}
@@ -123,6 +153,10 @@ inventree_dat_fil <- reactive({
       df_filtered<-df_filtered %>% filter(survey %in% input$Survey) # filtering by survey type
   }
     
+  if (nrow(df_filtered)==0){ # include a notification if the filters result in a null dataset
+    showNotification("Data does not exist for this combination in the INvenTree metadata. Please broaden your search!", type="error", duration=NULL)
+    Sys.sleep(1)
+  }
   df_filtered
   })
 
@@ -138,6 +172,7 @@ reset_trigger(reset_trigger() + 1)
 # plot output
 output$plotindia<- renderPlotly({
   reset_trigger() # reset the map  
+  
   India_plot <- ggplot()+
       geom_sf(data= India_shp[2], fill = "white")+
       theme_bw()+
