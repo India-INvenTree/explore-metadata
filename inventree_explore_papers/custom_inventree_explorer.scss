@@ -1,0 +1,81 @@
+/*-- scss:defaults --*/
+/* navbar colors and controls */
+.navbar {
+  background-color: #08392b !important; /* Bootstrap green */
+  color: white;
+
+  a, .navbar-brand, .navbar-nav .nav-link {
+    color: white !important;
+  }
+
+  .nav-link.active,
+  .nav-item.active {
+    color:#FFFFFF !important;        /* white */
+   background-color: #556b2f !important;  /* olive green */
+   }
+
+  a:hover, 
+  .navbar-brand:hover, .navbar-nav .nav-link:hover {
+    color:#FFFFFF !important; /* dark green hover */
+    background-color:#556b2f99 !important;
+    
+  }
+}
+
+
+/* sidebar colors and controls */
+.sidebar {
+  background-color: #7d6a2a99 !important; /* custom ochre with transparency */
+  color: black;
+
+  a, .nav-link {
+    color: black !important;
+  }
+
+  a:hover, .nav-link:hover {
+    color: #333 !important;
+  }
+}
+
+
+
+/* reset and download buttons */
+.btn {
+  background-color:  #7d6a2a !important;  /* custom ochre */   
+  color: white!important;
+  border: none !important;
+
+  &:hover {
+    background-color:  #7d6a2a33 !important;  /* custom ochre with greater transparency */   
+    color: white!important;
+    border: none !important;
+  }
+}
+
+
+/* radio button */
+input[type="radio"] {
+  /* Hide default radio */
+  appearance: none;
+  -webkit-appearance: none;
+  outline: black;
+  vertical-align: middle;
+  background-color: white;
+  transition: background-color 0.2s ease;
+}
+
+/* The dot inside the radio when checked */
+input[type="radio"]:checked {
+  background-color: #7d6a2a !important; /* custom ochre */
+  border-color:  #7d6a2a !important; /* custom ochre */
+}
+
+
+/* modebar of plotly */
+.modebar {
+  transform: scale(1.5);
+  transform-origin: top right;
+}
+
+$min-contrast-ratio:   2.6 !default;
+

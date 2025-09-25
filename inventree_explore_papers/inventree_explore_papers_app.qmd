@@ -1,6 +1,9 @@
 ---
 title: "INvenTree papers explorer"
 format: dashboard
+theme: 
+  - default
+  - custom_inventree_explorer.scss
 server: shiny
 ---
 
@@ -180,11 +183,18 @@ output$plotindia<- renderPlotly({
                  aes(y = latitude_site_decimal,
                      x = longitude_site_decimal,
                      size = tot_area),
-                 colour = "darkgreen",  alpha = 0.2)+
+                 colour = "#08392b",  alpha = 0.5)+
       labs(y = "", x= "", size = "Total area (ha)") # ggplot output
   
-  plot_output<- ggplotly(India_plot, source="map", tooltip = c("y","x")) # plotly output
-  event_register(plot_output, "plotly_selected") # the map "event" is recorded so that selection can be subsetted
+  plot_output<- ggplotly(India_plot, source="map", tooltip = c("y","x"))%>% # plotly output
+    layout(dragmode = "pan")%>% # default pan
+    config(displaylogo=F, displayModeBar=T, scrollZoom=T,# removing plotly logo
+           modeBarButtonsToRemove = list( #removing extra functionality
+    'sendDataToCloud','pan2d',
+    'autoScale2d','zoom2d','zoomIn2d','zoomOut2d',
+    'hoverClosestCartesian','hoverCompareCartesian')
+)
+    event_register(plot_output, "plotly_selected") # the map "event" is recorded so that selection can be subsetted
 })
 
 outputOptions(output, "plotindia", suspendWhenHidden = FALSE) # needed to output plotly maps
