@@ -1,4 +1,12 @@
 /*-- scss:defaults --*/
+$font-size-root: 1.2rem !default;
+
+/* Change font size of all Shiny input labels */
+.control-label {
+  font-size: 18px;   /* Adjust to desired size */
+  font-weight: bold; /* Optional: make it bold */
+}
+
 /* navbar colors and controls */
 .navbar {
   background-color: #08392b !important; /* Bootstrap green */
@@ -50,6 +58,11 @@
     color: white!important;
     border: none !important;
   }
+}
+
+/* download button*/
+#download_selection{
+  color: white !important;
 }
 
 
