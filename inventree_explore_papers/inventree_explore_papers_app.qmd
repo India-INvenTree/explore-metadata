@@ -23,6 +23,7 @@ library(plotly) # for interactive plotting
 #| include: false
 
 INvenTree_data_fin <- read.csv("inventree_data.csv", sep=";") #read in data
+INvenTree_data_fin$tot_area <- INvenTree_data_fin$tot_area *100 #converting to hectares
 India_shp <- read_sf("in.shp") #read in shapefile
 
 ```
@@ -180,11 +181,11 @@ output$plotindia<- renderPlotly({
       geom_point(data = inventree_dat_fil(), 
                  aes(y = latitude_site_decimal,
                      x = longitude_site_decimal,
-                     size = tot_area),
-                 colour = "#08392b",  alpha = 0.5)+
+                     size = tot_area, colour=survey),
+                   colour = "#08392b", alpha = 0.7)+ 
       labs(y = "", x= "", size = "Total area (ha)")+
     theme (panel.grid.major=element_blank(), panel.grid.minor=element_blank())# ggplot output
-  
+    
   plot_output<- ggplotly(India_plot, source="map", tooltip = c("y","x"))%>% # plotly output
     layout(dragmode = "pan")%>%  # default pan
      config(displaylogo=F, displayModeBar=T, scrollZoom=T,# removing plotly logo
