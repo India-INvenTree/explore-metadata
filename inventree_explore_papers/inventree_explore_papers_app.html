@@ -372,8 +372,8 @@ output$download_selection <- downloadHandler(
      
 # Select specific columns in the table
 data_to_download <- data_to_download %>%
-   select(Article.Title, Authors, Pub_Year, Source.Title, DOI) %>%
-   rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title)
+   select(Article.Title, Authors, Pub_Year, Source.Title, latitude_site_decimal, longitude_site_decimal,DOI) %>%
+   rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title, Latitude= latitude_site_decimal, Longitude=longitude_site_decimal)
        
 # Write to file
 write.table(data_to_download, file, sep=input$separators,row.names = FALSE, col.names = TRUE, quote = TRUE, na="")
