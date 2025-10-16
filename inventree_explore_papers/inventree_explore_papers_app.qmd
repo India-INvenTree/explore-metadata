@@ -24,8 +24,10 @@ library(plotly) # for interactive plotting
 
 INvenTree_data_fin <- read.csv("inventree_data.csv", sep=";") #read in data
 INvenTree_data_fin$tot_area <- INvenTree_data_fin$tot_area *100 #converting to hectares
-India_shp <- read_sf("in.shp") #read in shapefile
-
+India_shp <- read_sf("in.shp") #read in states shapefile
+india_outline<-st_union(India_shp[2]) # outline of india
+ecoreg<-read_sf("biomes_ind.shp") #read in biomes shapefile
+ecoreg$BIOME_NAME[which(ecoreg$BIOME_NAME == "N/A")] <- "Rock and ice" # replacing NA with rock and ice
 ```
 
 ```{=html}
@@ -44,6 +46,12 @@ India_shp <- read_sf("in.shp") #read in shapefile
 
 
 # {.sidebar width="300px"}
+```{r}
+# Biomes or state
+radioButtons("mapchoice", "Choose the base map",
+             choices=c("States", "Biomes"), inline=T)
+```
+
 
 ```{r}
 # Input for study area
@@ -78,9 +86,10 @@ selectInput("Biome",'Biome',
 
 
 ```{r}
+## NOTE: REMOVING IT FOR NOW
 # Input for survey type - need to change to multiple select
-selectInput("Survey",'Survey', 
-            choices = c("All plots", sort(unique(INvenTree_data_fin$survey))), selected="All plots", multiple=F)
+#selectInput("Survey",'Survey', 
+           # choices = c("All plots", sort(unique(INvenTree_data_fin$survey))), selected="All plots", multiple=F)
 ```
 
 ```{r}
@@ -110,7 +119,12 @@ radioButtons("separators", "Choose the preferred csv separator",
 This interactive dashboard allows you to explore scientific literature using tree inventory data from across India. At the present, papers extend from 1990 to 2023 and will be updated annually to include recent publications based on plot data. 
 
 
-The papers can be sorted based on the total area, publication year, biome type, survey type (i.e., plot data or species checklists), and/or user-defined region on the map using the 'select' or 'lasso' tools on the map. The results can be viewed both as a map and as a data table under the **Map** and **Metadata** tabs, respectively. Additionally the datatable can also be downloaded as a csv file using the **Download selected data** button. You can download the data as either comma delimited or semi-colon delimited file depending on your preferences. Lastly, **Reset map selection** button erases all selections and returns a map with all available INvenTree metadata.
+The papers can be sorted based on the total area, publication year, biome type, survey type (i.e., plot data or species checklists), and/or user-defined region on the map. The results can be viewed both as a map and as a data table under the **Map** and **Metadata** tabs, respectively. Additionally the datatable can also be downloaded as a csv file using the **Download selected data** button. You can download the data as either comma delimited or semi-colon delimited file depending on your preferences. 
+
+
+Map interactivity
+
+You can choose either the political map with state boundaries or biome boundaries as the base map. On the map with biome boundaries, biomes can be turned off or on by clicking on the respective biome legend on the right side of the map. Please note that the biome map takes a few seconds to render. You can also choose points based on user-defined regions using the 'select' or 'lasso' tools on the top right region of the map. Selecting with these two tools will automatically update the datasheet on the *Metadata* tab. Lastly, **Reset map selection** button erases all selections and returns a map with all available INvenTree metadata.
 
 
 Additional details about the dataset:
@@ -120,9 +134,11 @@ Additional details about the dataset:
 - **Year**: Publication year
 - **Journal**: Name of the journal
 - **DOI**: DOI of the article
-- **Total area (map only)**:
+- **Total area (map only)**: Total area sampled in ha
 - **Biome type (map only)**: Type of the biome the study region covered based on ECOREGIONS 2017 classification
-- **Survey type (map only)**: Whether the data are from plots/transects or species checklists
+- **Latitude (download only)**: Latitude of the centroid of the sites reported in the paper
+- **Longitude (download only)**: Longtitude of the centroid of the sites reported in the paper
+- **Survey type (download only)**: Whether the data are from plots/transects or species checklists
 
 
 If you want to recommend other studies to be included in this data or if you want to report an issue, please write to us at <indiainventree@gmail.com>.
@@ -131,6 +147,7 @@ If you want to recommend other studies to be included in this data or if you wan
 ```{r}
 plotlyOutput('plotindia') # placeholder on the dashboarad for the plot
 ```
+
 
 # Metadata
 ```{r}
@@ -151,9 +168,9 @@ inventree_dat_fil <- reactive({
     df_filtered<-df_filtered%>%filter(biome_keep==1)%>%filter(BIOME_NAME %in% input$Biome) # filtering by biomes
   }
     
-  if(input$Survey != "All plots"){
-      df_filtered<-df_filtered %>% filter(survey %in% input$Survey) # filtering by survey type
-  }
+  #if(input$Survey != "All plots"){
+  #    df_filtered<-df_filtered %>% filter(survey %in% input$Survey) # filtering by survey type
+  #}
     
   if (nrow(df_filtered)==0){ # include a notification if the filters result in a null dataset
     showNotification("Data does not exist for this combination in the INvenTree metadata. Please broaden your search!", type="error", duration=NULL)
@@ -175,16 +192,27 @@ reset_trigger(reset_trigger() + 1)
 output$plotindia<- renderPlotly({
   reset_trigger() # reset the map  
   
-  India_plot <- ggplot()+
-      geom_sf(data= India_shp[2], fill = "white")+
-      theme_bw()+
+  if (input$mapchoice=="States"){
+    basemap<- ggplot()+
+      geom_sf(data= India_shp[2], fill="white", color="grey")+
+      theme_bw()
+    } else{
+    basemap<- ggplot()+
+      geom_sf(data=india_outline, color="grey")+ # base outline for when the legend is used to turn off some biomes
+      geom_sf(data= ecoreg, aes(fill = BIOME_NAME, alpha=0.5))+
+      scale_fill_brewer(palette = "BrBG")+ 
+      theme_bw()
+  }
+  
+  India_plot <- basemap+
       geom_point(data = inventree_dat_fil(), 
                  aes(y = latitude_site_decimal,
                      x = longitude_site_decimal,
                      size = tot_area, colour=survey),
                    colour = "#08392b", alpha = 0.7)+ 
       labs(y = "", x= "", size = "Total area (ha)")+
-    theme (panel.grid.major=element_blank(), panel.grid.minor=element_blank())# ggplot output
+    theme (panel.grid.major=element_blank(), panel.grid.minor=element_blank())+# ggplot output
+    scale_size_continuous(guide=F)+scale_alpha_continuous(guide=F) # removing the size legend
     
   plot_output<- ggplotly(India_plot, source="map", tooltip = c("y","x"))%>% # plotly output
     layout(dragmode = "pan")%>%  # default pan
@@ -251,8 +279,8 @@ output$download_selection <- downloadHandler(
      
 # Select specific columns in the table
 data_to_download <- data_to_download %>%
-   select(Article.Title, Authors, Pub_Year, Source.Title, latitude_site_decimal, longitude_site_decimal,DOI) %>%
-   rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title, Latitude= latitude_site_decimal, Longitude=longitude_site_decimal)
+   select(Article.Title, Authors, Pub_Year, Source.Title, latitude_site_decimal, longitude_site_decimal,survey, DOI) %>%
+   rename(Title = Article.Title, Year = Pub_Year, Journal = Source.Title, Latitude= latitude_site_decimal, Longitude=longitude_site_decimal, Survey =survey)
        
 # Write to file
 write.table(data_to_download, file, sep=input$separators,row.names = FALSE, col.names = TRUE, quote = TRUE, na="")
