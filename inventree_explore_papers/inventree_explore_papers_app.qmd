@@ -11,6 +11,7 @@ server: shiny
 #| context: setup
 #| include: false
 library(shiny) # for shiny elements
+library(bslib) # for shiny elements
 library(shinyWidgets) # for input range function
 library(tidyverse) # for data wrangling and plotting
 library(sf) # for handling shapefile
@@ -22,7 +23,7 @@ library(plotly) # for interactive plotting
 #| context: data
 #| include: false
 
-INvenTree_data_fin <- read.csv("inventree_data.csv", sep=";") #read in data
+INvenTree_data_fin <- read.csv("inventree_data_with_states.csv", sep=";") #read in data
 INvenTree_data_fin$tot_area <- INvenTree_data_fin$tot_area *100 #converting to hectares
 India_shp <- read_sf("in.shp") #read in states shapefile
 india_outline<-st_union(India_shp[2]) # outline of india
@@ -75,13 +76,20 @@ tags$p("min = 1991, max = 2023")
 ```
 
 ```{r}
-# Input for biome - need to change to multiple select
+# Input for biome 
 selectInput("Biome",'Biome', 
                   choices = c("All Biomes", sort(unique(INvenTree_data_fin$BIOME_NAME))), selected="All Biomes", multiple=T)
 
 
 #checkboxGroupInput("Biome",'Biome', 
 #                 choices = c("All Biomes", sort(unique(INvenTree_data_fin$BIOME_NAME))), selected="All Biomes") #Incase we want to keep a list of checkboxes
+```
+
+```{r}
+# Input for state 
+selectInput("State",'State', 
+                  choices = c("All States", sort(unique(INvenTree_data_fin$state))), selected="All States", multiple=T)
+
 ```
 
 
@@ -157,6 +165,7 @@ dataTableOutput('data') # placeholder on the dashboard for the datatable
 
 ```{r}
 #| context: server
+
 inventree_dat_fil <- reactive({
   df_filtered <-INvenTree_data_fin%>%filter(area_keep ==1)%>%
   filter(tot_area >= input$PlotSize[1] & tot_area <= input$PlotSize[2])%>% # filtering to data within selected area bound
@@ -166,6 +175,12 @@ inventree_dat_fil <- reactive({
     df_filtered
   } else{
     df_filtered<-df_filtered%>%filter(biome_keep==1)%>%filter(BIOME_NAME %in% input$Biome) # filtering by biomes
+  }
+  
+  if("All States" %in% input$State){
+    df_filtered
+  } else{
+    df_filtered<-df_filtered%>%filter(state %in% input$State) # filtering by biomes
   }
     
   #if(input$Survey != "All plots"){
