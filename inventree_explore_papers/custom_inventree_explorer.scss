@@ -7,6 +7,32 @@ $font-size-root: 1.2rem !default;
   font-weight: bold; /* Optional: make it bold */
 }
 
+/* Make dropdown wide enough for long names */
+.dropdown-menu.inner {
+   width: auto !important;
+   min-width: 250px;
+   max-width: 500px;
+   white-space: normal; /* allow text wrapping */
+      }
+
+/* Reduce font size in dropdown for better fit */
+.bootstrap-select .dropdown-menu li a {
+  font-size: 12px;
+  padding: 2px 6px;
+  }
+
+/* Reduce font size in input box */
+.bootstrap-select .dropdown-toggle {
+  font-size: 18px;
+  background-color:  white !important;
+  color: black !important;
+}
+
+/* Wrap selected items in the input box */
+.bootstrap-select .filter-option {
+    white-space: normal;
+}
+
 /* navbar colors and controls */
 .navbar {
   background-color: #08392b !important; /* Bootstrap green */

@@ -36,9 +36,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="inventree_explore_papers_app_files/libs/quarto-html/quarto-syntax-highlighting-dc55a5b9e770e841cd82e46aadbfb9b0.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="inventree_explore_papers_app_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="inventree_explore_papers_app_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="inventree_explore_papers_app_files/libs/bootstrap/bootstrap-61afe7eab312205b8a205dd08722948b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="inventree_explore_papers_app_files/libs/bootstrap/bootstrap-dark-61afe7eab312205b8a205dd08722948b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="inventree_explore_papers_app_files/libs/bootstrap/bootstrap-61afe7eab312205b8a205dd08722948b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="inventree_explore_papers_app_files/libs/bootstrap/bootstrap-7851468eb147175588df661715781ea6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="inventree_explore_papers_app_files/libs/bootstrap/bootstrap-dark-7851468eb147175588df661715781ea6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="inventree_explore_papers_app_files/libs/bootstrap/bootstrap-7851468eb147175588df661715781ea6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="inventree_explore_papers_app_files/libs/quarto-dashboard/quarto-dashboard.js"></script>
 <script src="inventree_explore_papers_app_files/libs/quarto-dashboard/stickythead.js"></script>
 
@@ -86,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
     padding: 20px;    /* Optional: more padding for larger text */
   }
 </style>
-<div class="bslib-sidebar-layout html-fill-item html-fill-container" data-bslib-sidebar-open="desktop" data-bslib-sidebar-init="true" style=" --bslib-sidebar-width: 300px" data-bslib-sidebar-border="false" data-bslib-sidebar-border-radius="false"><div class="main html-fill-container html-fill-item"><div class="sidebar-content html-fill-item html-fill-container">
+<div class="bslib-sidebar-layout html-fill-item html-fill-container" data-bslib-sidebar-open="desktop" data-bslib-sidebar-init="true" style=" --bslib-sidebar-width: 350px" data-bslib-sidebar-border="false" data-bslib-sidebar-border-radius="false"><div class="main html-fill-container html-fill-item"><div class="sidebar-content html-fill-item html-fill-container">
 <div class="tab-content bslib-grid html-fill-item html-fill-container" style="display: grid; grid-template-columns: minmax(3em, 1fr);
 grid-auto-rows: minmax(0, 1fr);">
 <div id="about" class="dashboard-page tab-pane show active html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-about">
@@ -95,9 +95,9 @@ grid-auto-rows: minmax(0, 1fr);">
 <div class="card-body html-fill-item html-fill-container">
 <strong>Welcome to the INvenTree papers explorer!</strong>
 <p>This interactive dashboard allows you to explore scientific literature using tree inventory data from across India. At the present, papers extend from 1990 to 2023 and will be updated annually to include recent publications based on plot data.</p>
-<p>The papers can be sorted based on the total area, publication year, biome type, survey type (i.e., plot data or species checklists), and/or user-defined region on the map. The results can be viewed both as a map and as a data table under the <strong>Map</strong> and <strong>Metadata</strong> tabs, respectively. Additionally the datatable can also be downloaded as a csv file using the <strong>Download selected data</strong> button. You can download the data as either comma delimited or semi-colon delimited file depending on your preferences.</p>
+<p>The papers can be sorted based on the total area, publication year, biome type, state, and/or user-defined region on the map. Note that atleast one biome and state value must be selected for an output. The results can be viewed both as a map and as a data table under the <strong>Map</strong> and <strong>Metadata</strong> tabs, respectively. Additionally the data table can also be downloaded as a csv file using the <strong>Download selected data</strong> button. You can download the data as either comma delimited or semi-colon delimited file depending on your preferences.</p>
 <p>Map interactivity</p>
-<p>You can choose either the political map with state boundaries or biome boundaries as the base map. On the map with biome boundaries, biomes can be turned off or on by clicking on the respective biome legend on the right side of the map. Please note that the biome map takes a few seconds to render. You can also choose points based on user-defined regions using the ‘select’ or ‘lasso’ tools on the top right region of the map. Selecting with these two tools will automatically update the datasheet on the <em>Metadata</em> tab. Lastly, <strong>Reset map selection</strong> button erases all selections and returns a map with all available INvenTree metadata.</p>
+<p>You can choose either the political map with state boundaries or biome boundaries as the base map. On the map with biome boundaries, biomes can be turned off or on by clicking on the respective biome legend on the right side of the map. You can also choose points based on user-defined regions using the ‘select’ or ‘lasso’ tools on the top right region of the map. Selecting with these two tools will automatically update the datasheet on the <em>Metadata</em> tab. Lastly, <strong>Reset map selection</strong> button erases all selections and returns a map with all available INvenTree metadata.</p>
 <p>Additional details about the dataset:</p>
 <ul>
 <li><strong>Title</strong>: Title of the article</li>
@@ -197,65 +197,54 @@ grid-auto-rows: minmax(0, 1fr);">
 <div class="cell-output-display">
 <p>min = 1991, max = 2023</p>
 </div>
-<div class="cell-output-display">
-<small>Please manually deselect `All Biomes` and/or `All States` as needed</small>
-</div>
 <div class="cell-output-display no-overflow-x">
 <div class="form-group shiny-input-container">
 <label class="control-label" id="Biome-label" for="Biome">Biome</label>
-<div>
-<select id="Biome" class="shiny-input-select" multiple="multiple"><option value="All Biomes" selected="">All Biomes</option>
-<option value="Deserts &amp; Xeric Shrublands">Deserts &amp; Xeric Shrublands</option>
-<option value="Flooded Grasslands &amp; Savannas">Flooded Grasslands &amp; Savannas</option>
-<option value="Mangroves">Mangroves</option>
-<option value="Montane Grasslands &amp; Shrublands">Montane Grasslands &amp; Shrublands</option>
-<option value="Temperate Broadleaf &amp; Mixed Forests">Temperate Broadleaf &amp; Mixed Forests</option>
-<option value="Temperate Conifer Forests">Temperate Conifer Forests</option>
-<option value="Tropical &amp; Subtropical Coniferous Forests">Tropical &amp; Subtropical Coniferous Forests</option>
-<option value="Tropical &amp; Subtropical Dry Broadleaf Forests">Tropical &amp; Subtropical Dry Broadleaf Forests</option>
-<option value="Tropical &amp; Subtropical Grasslands, Savannas &amp; Shrublands">Tropical &amp; Subtropical Grasslands, Savannas &amp; Shrublands</option>
-<option value="Tropical &amp; Subtropical Moist Broadleaf Forests">Tropical &amp; Subtropical Moist Broadleaf Forests</option></select>
-<script type="application/json" data-for="Biome">{"plugins":["selectize-plugin-a11y"]}</script>
-</div>
+<select data-actions-box="true" data-count-selected-text="All biomes" data-selected-text-format="count" data-width="320px" data-state-input="true" id="Biome" class="selectpicker form-control" autocomplete="off" multiple="multiple"><option value="Deserts &amp; Xeric Shrublands" selected="">Deserts &amp; Xeric Shrublands</option>
+<option value="Flooded Grasslands &amp; Savannas" selected="">Flooded Grasslands &amp; Savannas</option>
+<option value="Mangroves" selected="">Mangroves</option>
+<option value="Montane Grasslands &amp; Shrublands" selected="">Montane Grasslands &amp; Shrublands</option>
+<option value="Temperate Broadleaf &amp; Mixed Forests" selected="">Temperate Broadleaf &amp; Mixed Forests</option>
+<option value="Temperate Conifer Forests" selected="">Temperate Conifer Forests</option>
+<option value="Tropical &amp; Subtropical Coniferous Forests" selected="">Tropical &amp; Subtropical Coniferous Forests</option>
+<option value="Tropical &amp; Subtropical Dry Broadleaf Forests" selected="">Tropical &amp; Subtropical Dry Broadleaf Forests</option>
+<option value="Tropical &amp; Subtropical Grasslands, Savannas &amp; Shrublands" selected="">Tropical &amp; Subtropical Grasslands, Savannas &amp; Shrublands</option>
+<option value="Tropical &amp; Subtropical Moist Broadleaf Forests" selected="">Tropical &amp; Subtropical Moist Broadleaf Forests</option></select>
 </div>
 </div>
 <div class="cell-output-display no-overflow-x">
 <div class="form-group shiny-input-container">
 <label class="control-label" id="State-label" for="State">State</label>
-<div>
-<select id="State" class="shiny-input-select" multiple="multiple"><option value="All States" selected="">All States</option>
-<option value="Andaman and Nicobar">Andaman and Nicobar</option>
-<option value="Andhra Pradesh">Andhra Pradesh</option>
-<option value="Arunachal Pradesh">Arunachal Pradesh</option>
-<option value="Assam">Assam</option>
-<option value="Bihar">Bihar</option>
-<option value="Chhattisgarh">Chhattisgarh</option>
-<option value="Gujarat">Gujarat</option>
-<option value="Haryana">Haryana</option>
-<option value="Himachal Pradesh">Himachal Pradesh</option>
-<option value="Jammu and Kashmir">Jammu and Kashmir</option>
-<option value="Jharkhand">Jharkhand</option>
-<option value="Karnataka">Karnataka</option>
-<option value="Kerala">Kerala</option>
-<option value="Madhya Pradesh">Madhya Pradesh</option>
-<option value="Maharashtra">Maharashtra</option>
-<option value="Manipur">Manipur</option>
-<option value="Meghalaya">Meghalaya</option>
-<option value="Mizoram">Mizoram</option>
-<option value="Nagaland">Nagaland</option>
-<option value="NCT of Delhi">NCT of Delhi</option>
-<option value="Odisha">Odisha</option>
-<option value="Punjab">Punjab</option>
-<option value="Rajasthan">Rajasthan</option>
-<option value="Sikkim">Sikkim</option>
-<option value="Tamil Nadu">Tamil Nadu</option>
-<option value="Telangana">Telangana</option>
-<option value="Tripura">Tripura</option>
-<option value="Uttar Pradesh">Uttar Pradesh</option>
-<option value="Uttarakhand">Uttarakhand</option>
-<option value="West Bengal">West Bengal</option></select>
-<script type="application/json" data-for="State">{"plugins":["selectize-plugin-a11y"]}</script>
-</div>
+<select data-actions-box="true" data-count-selected-text="All states" data-selected-text-format="count" data-width="320px" data-state-input="true" id="State" class="selectpicker form-control" autocomplete="off" multiple="multiple"><option value="Andaman and Nicobar" selected="">Andaman and Nicobar</option>
+<option value="Andhra Pradesh" selected="">Andhra Pradesh</option>
+<option value="Arunachal Pradesh" selected="">Arunachal Pradesh</option>
+<option value="Assam" selected="">Assam</option>
+<option value="Bihar" selected="">Bihar</option>
+<option value="Chhattisgarh" selected="">Chhattisgarh</option>
+<option value="Gujarat" selected="">Gujarat</option>
+<option value="Haryana" selected="">Haryana</option>
+<option value="Himachal Pradesh" selected="">Himachal Pradesh</option>
+<option value="Jammu and Kashmir" selected="">Jammu and Kashmir</option>
+<option value="Jharkhand" selected="">Jharkhand</option>
+<option value="Karnataka" selected="">Karnataka</option>
+<option value="Kerala" selected="">Kerala</option>
+<option value="Madhya Pradesh" selected="">Madhya Pradesh</option>
+<option value="Maharashtra" selected="">Maharashtra</option>
+<option value="Manipur" selected="">Manipur</option>
+<option value="Meghalaya" selected="">Meghalaya</option>
+<option value="Mizoram" selected="">Mizoram</option>
+<option value="Nagaland" selected="">Nagaland</option>
+<option value="NCT of Delhi" selected="">NCT of Delhi</option>
+<option value="Odisha" selected="">Odisha</option>
+<option value="Punjab" selected="">Punjab</option>
+<option value="Rajasthan" selected="">Rajasthan</option>
+<option value="Sikkim" selected="">Sikkim</option>
+<option value="Tamil Nadu" selected="">Tamil Nadu</option>
+<option value="Telangana" selected="">Telangana</option>
+<option value="Tripura" selected="">Tripura</option>
+<option value="Uttar Pradesh" selected="">Uttar Pradesh</option>
+<option value="Uttarakhand" selected="">Uttarakhand</option>
+<option value="West Bengal" selected="">West Bengal</option></select>
 </div>
 </div>
 <div class="cell-output-display">
@@ -300,6 +289,10 @@ library(tidyverse) # for data wrangling and plotting
 library(sf) # for handling shapefile
 library(DT) # for datatable output split over multiple pages
 library(plotly) # for interactive plotting
+
+
+shinyWidgets:::html_dependency_picker_bs(theme = bslib::bs_theme(version = 5))
+
 </script>
  
 <script type="application/shiny-prerendered" data-context="data">
@@ -307,27 +300,63 @@ INvenTree_data_fin <- read.csv("inventree_data_with_states.csv", sep=";") #read 
 INvenTree_data_fin$tot_area <- INvenTree_data_fin$tot_area *100 #converting to hectares
 India_shp <- read_sf("in.shp") #read in states shapefile
 india_outline<-st_union(India_shp[2]) # outline of india
-ecoreg<-read_sf("biomes_ind.shp") #read in biomes shapefile
+ecoreg<-read_sf("biomes_ind_small.shp") #read in biomes shapefile
 ecoreg$BIOME_NAME[which(ecoreg$BIOME_NAME == "N/A")] <- "Rock and ice" # replacing NA with rock and ice
 </script>
  
 <script type="application/shiny-prerendered" data-context="server">
+observe({
+  #biomes
+  if (length(input$Biome) == 10) {
+      # All selected → show "All values" in input box
+      updatePickerInput(session, "Biome",
+                        options = list(
+                          selectedTextFormat = "count",
+                          countSelectedText = "All biomes"
+                        ))
+    } else {
+      # Not all selected → show actual selection count
+      updatePickerInput(session, "Biome",
+                        options = list(
+                          selectedTextFormat = "count",
+                          countSelectedText = "{0} of {1} selected"
+                        ))
+    }
+  
+  #states
+    if (length(input$State) ==30) {
+      # All selected → show "All values" in input box
+      updatePickerInput(session, "State",
+                        options = list(
+                          selectedTextFormat = "count",
+                          countSelectedText = "All states"
+                        ))
+    } else {
+      # Not all selected → show actual selection count
+      updatePickerInput(session, "State",
+                        options = list(
+                          selectedTextFormat = "count",
+                          countSelectedText = "{0} of {1} selected"
+                        ))
+    }
+  })
+
 inventree_dat_fil <- reactive({
   df_filtered <-INvenTree_data_fin%>%filter(area_keep ==1)%>%
   filter(tot_area >= input$PlotSize[1] & tot_area <= input$PlotSize[2])%>% # filtering to data within selected area bound
   filter(Pub_Year >= input$Year[1] & Pub_Year <= input$Year[2])#%>%  # data filtering to data within selected year bound
  
-  if("All Biomes" %in% input$Biome){
-    df_filtered
-  } else{
+  #if("All Biomes" %in% input$Biome){ # only needed if we revert back to selectinput()
+  #  df_filtered
+  #} else{
     df_filtered<-df_filtered%>%filter(biome_keep==1)%>%filter(BIOME_NAME %in% input$Biome) # filtering by biomes
-  }
+  #}
   
-  if("All States" %in% input$State){
-    df_filtered
-  } else{
+  #if("All States" %in% input$State){# only needed if we revert back to selectinput()
+  #  df_filtered
+ # } else{
     df_filtered<-df_filtered%>%filter(state %in% input$State) # filtering by biomes
-  }
+#  }
     
   #if(input$Survey != "All plots"){
   #    df_filtered<-df_filtered %>% filter(survey %in% input$Survey) # filtering by survey type
@@ -336,7 +365,7 @@ inventree_dat_fil <- reactive({
   if (nrow(df_filtered)==0){ # include a notification if the filters result in a null dataset
     showNotification("Data does not exist for this combination in the INvenTree metadata. Please broaden your search!", type="error", duration=NULL)
     Sys.sleep(1)
-  }
+  } 
   df_filtered
   })
 
@@ -491,7 +520,7 @@ ojs_define <- function(..., .session = shiny::getDefaultReactiveDomain()) {
 </p>
 <!--html_preserve-->
 <script type="application/shiny-prerendered" data-context="dependencies">
-{"type":"list","attributes":{},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["0.9.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["href","file"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["assets"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets-bindings.min.js"]},{"type":"character","attributes":{},"value":["shinyWidgets.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["0.9.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["0.9.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["href","file"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["assets"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets-bindings.min.js"]},{"type":"character","attributes":{},"value":["shinyWidgets.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["0.9.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["selectize"]},{"type":"character","attributes":{},"value":["0.15.2"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["www/shared/selectize"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["js/selectize.min.js","accessibility/js/selectize-plugin-a11y.min.js"]},{"type":"character","attributes":{},"value":["css/selectize.bootstrap3.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shiny"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["1.11.1"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["selectize"]},{"type":"character","attributes":{},"value":["0.15.2"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["www/shared/selectize"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["js/selectize.min.js","accessibility/js/selectize-plugin-a11y.min.js"]},{"type":"character","attributes":{},"value":["css/selectize.bootstrap3.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shiny"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["1.11.1"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["htmltools-fill"]},{"type":"character","attributes":{},"value":["0.5.8.1"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["fill"]}]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["fill.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmltools"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.5.8.1"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["htmlwidgets"]},{"type":"character","attributes":{},"value":["1.6.4"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["www"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmlwidgets.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmlwidgets"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["1.6.4"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["plotly-binding"]},{"type":"character","attributes":{},"value":["4.11.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["htmlwidgets"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["plotly.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["plotly"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["4.11.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["htmltools-fill"]},{"type":"character","attributes":{},"value":["0.5.8.1"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["fill"]}]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["fill.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmltools"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.5.8.1"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["htmlwidgets"]},{"type":"character","attributes":{},"value":["1.6.4"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["www"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmlwidgets.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmlwidgets"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["1.6.4"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["datatables-css"]},{"type":"character","attributes":{},"value":["0.0.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["htmlwidgets/css"]}]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["datatables-crosstalk.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["DT"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.34.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["datatables-binding"]},{"type":"character","attributes":{},"value":["0.34.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["htmlwidgets"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["datatables.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["DT"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["0.34.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["jquery"]},{"type":"character","attributes":{},"value":["3.5.1"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["lib/jquery"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["jquery.min.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["crosstalk"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["1.2.2"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["crosstalk"]},{"type":"character","attributes":{},"value":["1.2.2"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["www"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["js/crosstalk.min.js"]},{"type":"character","attributes":{},"value":["css/crosstalk.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["crosstalk"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["1.2.2"]}]}]}
+{"type":"list","attributes":{},"value":[{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["bootstrap-select"]},{"type":"character","attributes":{},"value":["1.14.0-3"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["href","file"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets/bootstrap-select-1.14.0-beta2"]},{"type":"character","attributes":{},"value":["assets/bootstrap-select-1.14.0-beta2"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["js/bootstrap-select.min.js"]},{"type":"character","attributes":{},"value":["css/bootstrap-select.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.9.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["0.9.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["href","file"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["assets"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets-bindings.min.js"]},{"type":"character","attributes":{},"value":["shinyWidgets.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["0.9.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["0.9.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["href","file"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["assets"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets-bindings.min.js"]},{"type":"character","attributes":{},"value":["shinyWidgets.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["0.9.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["0.9.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["href","file"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["assets"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets-bindings.min.js"]},{"type":"character","attributes":{},"value":["shinyWidgets.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["0.9.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["bootstrap-select"]},{"type":"character","attributes":{},"value":["1.13.8"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["href","file"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets/bootstrap-select"]},{"type":"character","attributes":{},"value":["assets/bootstrap-select"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["js/bootstrap-select.min.js"]},{"type":"character","attributes":{},"value":["css/bootstrap-select.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.9.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["0.9.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["href","file"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"character","attributes":{},"value":["assets"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets-bindings.min.js"]},{"type":"character","attributes":{},"value":["shinyWidgets.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["0.9.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["bootstrap-select"]},{"type":"character","attributes":{},"value":["1.13.8"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["href","file"]}},"value":[{"type":"character","attributes":{},"value":["shinyWidgets/bootstrap-select"]},{"type":"character","attributes":{},"value":["assets/bootstrap-select"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["js/bootstrap-select.min.js"]},{"type":"character","attributes":{},"value":["css/bootstrap-select.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["shinyWidgets"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.9.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["htmltools-fill"]},{"type":"character","attributes":{},"value":["0.5.8.1"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["fill"]}]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["fill.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmltools"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.5.8.1"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["htmlwidgets"]},{"type":"character","attributes":{},"value":["1.6.4"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["www"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmlwidgets.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmlwidgets"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["1.6.4"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["plotly-binding"]},{"type":"character","attributes":{},"value":["4.11.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["htmlwidgets"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["plotly.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["plotly"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["4.11.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["htmltools-fill"]},{"type":"character","attributes":{},"value":["0.5.8.1"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["fill"]}]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["fill.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmltools"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.5.8.1"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["htmlwidgets"]},{"type":"character","attributes":{},"value":["1.6.4"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["www"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmlwidgets.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["htmlwidgets"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["1.6.4"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["datatables-css"]},{"type":"character","attributes":{},"value":["0.0.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["htmlwidgets/css"]}]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["datatables-crosstalk.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["DT"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["0.34.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["datatables-binding"]},{"type":"character","attributes":{},"value":["0.34.0"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["htmlwidgets"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["datatables.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["DT"]},{"type":"logical","attributes":{},"value":[false]},{"type":"character","attributes":{},"value":["0.34.0"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["jquery"]},{"type":"character","attributes":{},"value":["3.5.1"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["lib/jquery"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["jquery.min.js"]},{"type":"NULL"},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["crosstalk"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["1.2.2"]}]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["name","version","src","meta","script","stylesheet","head","attachment","package","all_files","pkgVersion"]},"class":{"type":"character","attributes":{},"value":["html_dependency"]}},"value":[{"type":"character","attributes":{},"value":["crosstalk"]},{"type":"character","attributes":{},"value":["1.2.2"]},{"type":"list","attributes":{"names":{"type":"character","attributes":{},"value":["file"]}},"value":[{"type":"character","attributes":{},"value":["www"]}]},{"type":"NULL"},{"type":"character","attributes":{},"value":["js/crosstalk.min.js"]},{"type":"character","attributes":{},"value":["css/crosstalk.min.css"]},{"type":"NULL"},{"type":"NULL"},{"type":"character","attributes":{},"value":["crosstalk"]},{"type":"logical","attributes":{},"value":[true]},{"type":"character","attributes":{},"value":["1.2.2"]}]}]}
 </script>
 <!--/html_preserve-->
 <!--html_preserve-->

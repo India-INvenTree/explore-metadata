@@ -17,6 +17,10 @@ library(tidyverse) # for data wrangling and plotting
 library(sf) # for handling shapefile
 library(DT) # for datatable output split over multiple pages
 library(plotly) # for interactive plotting
+
+
+shinyWidgets:::html_dependency_picker_bs(theme = bslib::bs_theme(version = 5))
+
 ```
 
 ```{r}
@@ -27,7 +31,7 @@ INvenTree_data_fin <- read.csv("inventree_data_with_states.csv", sep=";") #read 
 INvenTree_data_fin$tot_area <- INvenTree_data_fin$tot_area *100 #converting to hectares
 India_shp <- read_sf("in.shp") #read in states shapefile
 india_outline<-st_union(India_shp[2]) # outline of india
-ecoreg<-read_sf("biomes_ind.shp") #read in biomes shapefile
+ecoreg<-read_sf("biomes_ind_small.shp") #read in biomes shapefile
 ecoreg$BIOME_NAME[which(ecoreg$BIOME_NAME == "N/A")] <- "Rock and ice" # replacing NA with rock and ice
 ```
 
@@ -46,7 +50,7 @@ ecoreg$BIOME_NAME[which(ecoreg$BIOME_NAME == "N/A")] <- "Rock and ice" # replaci
 ```
 
 
-# {.sidebar width="300px"}
+# {.sidebar width="350px"}
 ```{r}
 # Biomes or state
 radioButtons("mapchoice", "Choose the base map",
@@ -77,19 +81,33 @@ tags$p("min = 1991, max = 2023")
 
 ```{r}
 # Input for biome 
-tags$small("Please manually deselect `All Biomes` and/or `All States` as needed")
-selectInput("Biome",'Biome', 
-                  choices = c("All Biomes", sort(unique(INvenTree_data_fin$BIOME_NAME))), selected="All Biomes", multiple=T)
+#tags$small("Please manually deselect `All Biomes` and/or `All States` as needed")
+#selectInput("Biome",'Biome', 
+#                  choices = c("All Biomes", sort(unique(INvenTree_data_fin$BIOME_NAME))), selected="All Biomes", multiple=T)
 
 
-#checkboxGroupInput("Biome",'Biome', 
-#                 choices = c("All Biomes", sort(unique(INvenTree_data_fin$BIOME_NAME))), selected="All Biomes") #Incase we want to keep a list of checkboxes
+pickerInput(inputId = "Biome",
+            label="Biome",
+            choices=sort(unique(INvenTree_data_fin$BIOME_NAME)),
+            multiple = T, selected=sort(unique(INvenTree_data_fin$BIOME_NAME)),
+            options = pickerOptions(actionsBox = T, width="320px",
+                                    selectedTextFormat = "count",
+                                    countSelectedText = "All biomes"))
+
 ```
 
 ```{r}
 # Input for state 
-selectInput("State",'State', 
-                  choices = c("All States", sort(unique(INvenTree_data_fin$state))), selected="All States", multiple=T)
+#selectInput("State",'State', 
+#                  choices = c("All States", sort(unique(INvenTree_data_fin$state))), selected="All States", multiple=T)
+
+pickerInput(inputId = "State",
+            label="State",
+            choices=sort(unique(INvenTree_data_fin$state)),
+            multiple = T, selected=sort(unique(INvenTree_data_fin$state)),
+            options = pickerOptions(actionsBox = T, width="320px",
+                                    selectedTextFormat = "count",
+                                    countSelectedText = "All states"))
 
 ```
 
@@ -128,12 +146,12 @@ radioButtons("separators", "Choose the preferred csv separator",
 This interactive dashboard allows you to explore scientific literature using tree inventory data from across India. At the present, papers extend from 1990 to 2023 and will be updated annually to include recent publications based on plot data. 
 
 
-The papers can be sorted based on the total area, publication year, biome type, survey type (i.e., plot data or species checklists), and/or user-defined region on the map. The results can be viewed both as a map and as a data table under the **Map** and **Metadata** tabs, respectively. Additionally the datatable can also be downloaded as a csv file using the **Download selected data** button. You can download the data as either comma delimited or semi-colon delimited file depending on your preferences. 
+The papers can be sorted based on the total area, publication year, biome type, state, and/or user-defined region on the map. Note that atleast one biome and state value must be selected for an output. The results can be viewed both as a map and as a data table under the **Map** and **Metadata** tabs, respectively. Additionally the data table can also be downloaded as a csv file using the **Download selected data** button. You can download the data as either comma delimited or semi-colon delimited file depending on your preferences. 
 
 
 Map interactivity
 
-You can choose either the political map with state boundaries or biome boundaries as the base map. On the map with biome boundaries, biomes can be turned off or on by clicking on the respective biome legend on the right side of the map. Please note that the biome map takes a few seconds to render. You can also choose points based on user-defined regions using the 'select' or 'lasso' tools on the top right region of the map. Selecting with these two tools will automatically update the datasheet on the *Metadata* tab. Lastly, **Reset map selection** button erases all selections and returns a map with all available INvenTree metadata.
+You can choose either the political map with state boundaries or biome boundaries as the base map. On the map with biome boundaries, biomes can be turned off or on by clicking on the respective biome legend on the right side of the map. You can also choose points based on user-defined regions using the 'select' or 'lasso' tools on the top right region of the map. Selecting with these two tools will automatically update the datasheet on the *Metadata* tab. Lastly, **Reset map selection** button erases all selections and returns a map with all available INvenTree metadata.
 
 
 Additional details about the dataset:
@@ -167,22 +185,58 @@ dataTableOutput('data') # placeholder on the dashboard for the datatable
 ```{r}
 #| context: server
 
+observe({
+  #biomes
+  if (length(input$Biome) == 10) {
+      # All selected → show "All values" in input box
+      updatePickerInput(session, "Biome",
+                        options = list(
+                          selectedTextFormat = "count",
+                          countSelectedText = "All biomes"
+                        ))
+    } else {
+      # Not all selected → show actual selection count
+      updatePickerInput(session, "Biome",
+                        options = list(
+                          selectedTextFormat = "count",
+                          countSelectedText = "{0} of {1} selected"
+                        ))
+    }
+  
+  #states
+    if (length(input$State) ==30) {
+      # All selected → show "All values" in input box
+      updatePickerInput(session, "State",
+                        options = list(
+                          selectedTextFormat = "count",
+                          countSelectedText = "All states"
+                        ))
+    } else {
+      # Not all selected → show actual selection count
+      updatePickerInput(session, "State",
+                        options = list(
+                          selectedTextFormat = "count",
+                          countSelectedText = "{0} of {1} selected"
+                        ))
+    }
+  })
+
 inventree_dat_fil <- reactive({
   df_filtered <-INvenTree_data_fin%>%filter(area_keep ==1)%>%
   filter(tot_area >= input$PlotSize[1] & tot_area <= input$PlotSize[2])%>% # filtering to data within selected area bound
   filter(Pub_Year >= input$Year[1] & Pub_Year <= input$Year[2])#%>%  # data filtering to data within selected year bound
  
-  if("All Biomes" %in% input$Biome){
-    df_filtered
-  } else{
+  #if("All Biomes" %in% input$Biome){ # only needed if we revert back to selectinput()
+  #  df_filtered
+  #} else{
     df_filtered<-df_filtered%>%filter(biome_keep==1)%>%filter(BIOME_NAME %in% input$Biome) # filtering by biomes
-  }
+  #}
   
-  if("All States" %in% input$State){
-    df_filtered
-  } else{
+  #if("All States" %in% input$State){# only needed if we revert back to selectinput()
+  #  df_filtered
+ # } else{
     df_filtered<-df_filtered%>%filter(state %in% input$State) # filtering by biomes
-  }
+#  }
     
   #if(input$Survey != "All plots"){
   #    df_filtered<-df_filtered %>% filter(survey %in% input$Survey) # filtering by survey type
@@ -191,7 +245,7 @@ inventree_dat_fil <- reactive({
   if (nrow(df_filtered)==0){ # include a notification if the filters result in a null dataset
     showNotification("Data does not exist for this combination in the INvenTree metadata. Please broaden your search!", type="error", duration=NULL)
     Sys.sleep(1)
-  }
+  } 
   df_filtered
   })
 
