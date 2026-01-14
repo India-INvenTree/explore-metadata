@@ -27,7 +27,15 @@ shinyWidgets:::html_dependency_picker_bs(theme = bslib::bs_theme(version = 5))
 #| context: data
 #| include: false
 
-INvenTree_data_fin <- read.csv("inventree_data_with_states.csv", sep=";") #read in data
+INvenTree_data_fin <- read.csv("inventree_with_citation.csv", sep=",")
+INvenTree_data_fin <- INvenTree_data_fin %>% #Reducing Tropical and subtropical to "Trop." and "Sub-trop" respectively
+    mutate(
+        BIOME_NAME = BIOME_NAME %>%
+            str_replace_all(regex("sub[- ]?tropical", ignore_case = TRUE), "Sub-trop.") %>%
+            str_replace_all(regex("tropical", ignore_case = TRUE), "Trop.")
+    )
+
+#read in data
 INvenTree_data_fin$tot_area <- INvenTree_data_fin$tot_area *100 #converting to hectares
 India_shp <- read_sf("in.shp") #read in states shapefile
 india_outline<-st_union(India_shp[2]) # outline of india
@@ -90,7 +98,7 @@ pickerInput(inputId = "Biome",
             label="Biome",
             choices=sort(unique(INvenTree_data_fin$BIOME_NAME)),
             multiple = T, selected=sort(unique(INvenTree_data_fin$BIOME_NAME)),
-            options = pickerOptions(actionsBox = T, width="320px",
+            options = pickerOptions(actionsBox = T, width="310px",
                                     selectedTextFormat = "count",
                                     countSelectedText = "All biomes"))
 
@@ -105,7 +113,7 @@ pickerInput(inputId = "State",
             label="State",
             choices=sort(unique(INvenTree_data_fin$state)),
             multiple = T, selected=sort(unique(INvenTree_data_fin$state)),
-            options = pickerOptions(actionsBox = T, width="320px",
+            options = pickerOptions(actionsBox = T, width="310px",
                                     selectedTextFormat = "count",
                                     countSelectedText = "All states"))
 
@@ -278,13 +286,14 @@ output$plotindia<- renderPlotly({
       geom_point(data = inventree_dat_fil(), 
                  aes(y = latitude_site_decimal,
                      x = longitude_site_decimal,
+                     label=citation,
                      size = tot_area, colour=survey),
-                   colour = "#08392b", alpha = 0.7)+ 
-      labs(y = "", x= "", size = "Total area (ha)")+
+                   colour = "#08392b", alpha = 0.7)+
+          labs(y = "", x= "", size = "Total area (ha)")+
     theme (panel.grid.major=element_blank(), panel.grid.minor=element_blank())+# ggplot output
     scale_size_continuous(guide=F)+scale_alpha_continuous(guide=F) # removing the size legend
     
-  plot_output<- ggplotly(India_plot, source="map", tooltip = c("y","x"))%>% # plotly output
+  plot_output<- ggplotly(India_plot, source="map", tooltip = "label")%>%# plotly output
     layout(dragmode = "pan")%>%  # default pan
      config(displaylogo=F, displayModeBar=T, scrollZoom=T,# removing plotly logo
            modeBarButtonsToRemove = list( #removing extra functionality
