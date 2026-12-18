@@ -1,10 +1,20 @@
 ---
 title: "INvenTree papers explorer"
-format: dashboard
-theme: 
-  - default
-  - custom_inventree_explorer.scss
 server: shiny
+format: 
+   dashboard:
+     theme: 
+       - default
+       - custom_inventree_explorer.scss
+include-after-body:
+  text: |
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8JEYC13KGS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8JEYC13KGS');
+    </script>
 ---
 
 ```{r}
@@ -290,8 +300,8 @@ output$plotindia<- renderPlotly({
                      size = tot_area, colour=survey),
                    colour = "#08392b", alpha = 0.7)+
           labs(y = "", x= "", size = "Total area (ha)")+
-    theme (panel.grid.major=element_blank(), panel.grid.minor=element_blank())+# ggplot output
-    scale_size_continuous(guide=F)+scale_alpha_continuous(guide=F) # removing the size legend
+    theme (panel.grid.major=element_blank(), panel.grid.minor=element_blank())#+# ggplot output
+    #scale_size_continuous(guide=F)+scale_alpha_continuous(guide=F) # removing the size legend
     
   plot_output<- ggplotly(India_plot, source="map", tooltip = "label")%>%# plotly output
     layout(dragmode = "pan")%>%  # default pan
